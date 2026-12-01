@@ -73,11 +73,13 @@ node src/cli.js             # brief from the committed snapshot, as JSON
 node src/cli.js --refresh   # call the public API again and rebuild the snapshot
 ```
 
-Each line of the output has the symbol, name, contract address, ISIN, supply, NAV, NAV time
-and weight, for example:
+Each entry in `lines` has the symbol, name, contract address, ISIN, supply, NAV, NAV time and
+weight. The first one from the committed snapshot (trimmed):
 
-```text
-rank 1  NVDAc   NVIDIA Corporation   nav 152.81   updated 2026-12-01 07:50 UTC   weight 23.91
+```json
+{ "rank": 1, "symbol": "NVDAc", "name": "NVIDIA Corporation", "isin": "US67066G1040",
+  "total_supply": 73172.73813562, "nav_price": 152.81142817,
+  "nav_price_updated_at": "2026-12-01T07:50:05Z", "weightPct": 23.91 }
 ```
 
 The page asks you to confirm that you are not a US person and that this is not a trading
