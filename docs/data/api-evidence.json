@@ -1,0 +1,12 @@
+{
+  "url": "https://api.coinbase.com/v1/tokenized-stocks?page_size=200&include_zero_supply=false",
+  "method": "GET",
+  "api_key": "none \u2014 public, read-only API",
+  "fetched_at": "2026-12-01T08:12:48Z",
+  "fetched_at_ist": "1 December 2026, 1:42 PM IST (Asia/Calcutta)",
+  "http_status": 200,
+  "pages": 1,
+  "positive_supply_tokens": 173,
+  "with_nav_price": 13,
+  "note": "No API key is required. This file records a live list call made on 1 December 2026. nav_price is a published reference value, not a live bid or an execution price."
+}

@@ -1,0 +1,12 @@
+Official quest
+  https://www.base.org/stocksmaxxing
+  Official rules: https://www.base.org/stocksmaxxing/rules
+  Submission form: https://docs.google.com/forms/d/1zotYvkeAtDjR2MKk3qNxyNIAfJ_IPQtzTtjNhOAF8js/viewform
+
+Tokenized Stocks API (public, no key)
+  https://docs.base.org/sdks/tokenized-stocks/overview
+  GET https://api.coinbase.com/v1/tokenized-stocks
+
+Coinbase tokenized stocks are available only to persons in eligible jurisdictions
+outside the United States. The API is read-only reference data. It does not
+provide trading, execution, issuance, minting, redemption, or custody.

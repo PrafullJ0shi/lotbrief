@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lotbrief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gabarito:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <h1>lotbrief</h1>
+    <p class="lead">A research-to-paper-portfolio brief for Coinbase-issued tokenized stocks on Base. It reads the public Tokenized Stocks API, keeps names that currently publish a fresh NAV/reference value, and writes a 100-unit paper book sized by on-chain supply times that published NAV. It does not trade, buy, sell, or connect a wallet.</p>
+
+    <div class="banner">
+      <p>This product is not offered to US persons. Coinbase tokenized stocks are available only to persons in eligible jurisdictions outside the United States. This page is not an offer to buy or sell any security, including any tokenized stock. It is not investment advice. The API used here is read-only reference data.</p>
+    </div>
+
+    <label class="gate">
+      <input id="eligible" type="checkbox">
+      <span>I confirm I am not a US person, I am in an eligible jurisdiction, and I understand this is a paper brief, not a trading product. This is a statement, not a geo-fence.</span>
+    </label>
+
+    <p id="status">Confirm the statement above to view the paper book.</p>
+    <p id="blocked" class="note" hidden>The book stays hidden until that statement is confirmed.</p>
+    <p id="counts"></p>
+    <div id="book"></div>
+
+    <h2>How the weights are made</h2>
+    <p>Each included name’s paper weight is its <code>total_supply × nav_price</code>, as a share of that sum, rounded to two decimal places so the book totals 100.00 units. <code>nav_price</code> is a published Chainlink-based reference value, not a live bid or an execution price. A name is dropped if that value is missing or older than 24 hours at the snapshot time. The current multiplier is shown but is not used as a price. Presence in the official list does not imply that a token can be traded.</p>
+    <p id="evidence" class="note"></p>
+    <hr>
+    <p class="note">Stocks Maxxing Season, Agentic Stock Finance track. Official rules: <a href="https://www.base.org/stocksmaxxing/rules">base.org/stocksmaxxing/rules</a>. Submit by posting a public demo video on X that tags @buildonbase, then complete the official form, by Sunday, 13 December 2026, 5:29 AM IST.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
