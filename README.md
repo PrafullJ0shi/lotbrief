@@ -1,43 +1,145 @@
-# lotbrief
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
+    <img alt="lotbrief: a paper brief of tokenized stocks on Base" src="docs/assets/banner-light.png" width="100%">
+  </picture>
+</p>
 
-A research-to-paper-portfolio brief for Coinbase-issued tokenized stocks on Base, built for the [Stocks Maxxing Season](https://www.base.org/stocksmaxxing) Agentic Stock Finance track. It reads the [public Tokenized Stocks API](https://docs.base.org/sdks/tokenized-stocks/overview), keeps names that currently publish a fresh NAV/reference value, and writes a 100-unit paper book sized by on-chain supply times that published NAV.
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5C3A14"></a>
+  <img alt="Node.js 18+" src="https://img.shields.io/badge/node-18%2B-5C3A14">
+  <img alt="Base: tokenized stocks" src="https://img.shields.io/badge/Base-tokenized%20stocks-5C3A14">
+  <img alt="Tests: 3 passed" src="https://img.shields.io/badge/node%20--test-3%20passed-5C3A14">
+  <img alt="Read-only: no trading" src="https://img.shields.io/badge/read--only-no%20trading-5C3A14">
+</p>
 
-It does not trade, buy, sell, mint, redeem, or connect a wallet. It is not offered to US persons.
+# lotbrief: a research brief and paper portfolio for tokenized stocks on Base
 
-![lotbrief](docs/assets/banner-light.png)
+**lotbrief** reads the public Coinbase [Tokenized Stocks API](https://docs.base.org/sdks/tokenized-stocks/overview)
+for stock tokens issued on [Base](https://base.org), keeps only the names that publish a fresh
+NAV reference value, and writes a 100-unit paper portfolio weighted by on-chain supply times
+that NAV. It is a read-only Node.js research agent and web page: it does not trade, connect a
+wallet, mint or redeem, and needs no API key.
 
-**Demo:** https://prafullj0shi.github.io/lotbrief/
+**Live demo:** [prafullj0shi.github.io/lotbrief](https://prafullj0shi.github.io/lotbrief/)
 
-## How the book is made
+![The lotbrief page: a paper book led by NVDAc and GOOGLc](docs/assets/demo.png)
 
-1. List positive-supply tokens from `GET https://api.coinbase.com/v1/tokenized-stocks`. No API key is used.
-2. Keep a name only if `nav_price` is present and `nav_price_updated_at` is within 24 hours. Missing or stale values are excluded, not invented. `nav_price` is a published reference value, not a live bid or an execution price.
-3. Weight each included name by `total_supply × nav_price`, rounded so the book totals 100.00 paper units. The official multiplier is shown but is not used as a price.
+## What it does
 
-A snapshot taken at 1 December 2026, 1:42 PM IST (Asia/Calcutta) listed 173 positive-supply tokens and 13 with a published NAV. All 13 were within 24 hours. The paper book is led by NVDAc (23.91) and GOOGLc (23.56). 160 names were excluded. See [docs/data/api-evidence.json](docs/data/api-evidence.json).
+- Lists every tokenized stock with a positive on-chain supply from
+  `GET https://api.coinbase.com/v1/tokenized-stocks`.
+- Keeps a name only if `nav_price` is present and was updated within the last 24 hours. Missing
+  or stale values are excluded and listed with the reason, never filled in.
+- Weights each kept name by `total_supply × nav_price` and rounds the book to 100.00 paper units.
+- Saves the API call as evidence (time, HTTP status, counts).
 
-## How to run
+## Why it matters
 
-```bash
-npm test
+Tokenized stocks on-chain are new, and it is easy to mistake a reference value for a tradable
+price. A brief that shows which names actually publish a recent value, and how much supply is
+behind each, is a careful first look before anyone builds on them.
+
+## Status
+
+Version 0.1.0. What is true today ([full results](docs/RESULTS.md)):
+
+- `npm test` reports **3 passed, 0 failed**: the eligibility gate, weights that sum to 100, and
+  exclusion of a missing or an older-than-24-hours NAV.
+- A live call on 1 December 2026 at 1:42 PM IST returned HTTP 200: **173 positive-supply
+  tokens, 13 with a published NAV**, all within 24 hours. 160 names were excluded, almost all
+  for a missing `nav_price`.
+- The paper book is led by **NVDAc (23.91 units)**, **GOOGLc (23.56)** and **METAc (12.39)**.
+  Evidence: [docs/data/api-evidence.json](docs/data/api-evidence.json).
+
+## Quick start (Windows)
+
+You need [Node.js 18+](https://nodejs.org) and [Git](https://git-scm.com). There are no npm
+dependencies. In PowerShell:
+
+```powershell
+git clone https://github.com/PrafullJ0shi/lotbrief
+cd lotbrief
 node src/cli.js
-node src/cli.js --refresh
-PORT=8023 npm start
+npm start
 ```
 
-The public page hides the book until you confirm you are not a US person and that this is not a trading product. That confirmation is a statement, not a geo-fence.
+Open http://localhost:8023 for the page. The same commands work on macOS and Linux.
+
+## Usage
+
+```powershell
+node src/cli.js             # brief from the committed snapshot, as JSON
+node src/cli.js --refresh   # call the public API again and rebuild the snapshot
+```
+
+Each line of the output has the symbol, name, contract address, ISIN, supply, NAV, NAV time
+and weight, for example:
+
+```text
+rank 1  NVDAc   NVIDIA Corporation   nav 152.81   updated 2026-12-01 07:50 UTC   weight 23.91
+```
+
+The page asks you to confirm that you are not a US person and that this is not a trading
+product before it shows the book. That is a statement, not a geo-fence.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["Coinbase Tokenized Stocks API<br/>173 tokens"] --> B{"nav_price present<br/>and under 24 h old?"}
+  B -->|no: 160| X["excluded, with reason"]
+  B -->|yes: 13| C["weight = supply × NAV"]
+  C --> D["100.00 paper units"]
+```
+
+The API's multiplier is shown but never used as a price. Details:
+[docs/METHOD.md](docs/METHOD.md).
 
 ## Tests
 
-`node --test tests/brief.test.js` reports 3 passed, 0 failed. The suite covers the eligibility gate, weights that sum to 100, exclusion of a missing NAV, and exclusion of a NAV older than 24 hours.
+```powershell
+npm test
+```
 
-## What this is not
+Result on 1 December 2026: 3 passed, 0 failed.
 
-Coinbase tokenized stocks are available only to persons in eligible jurisdictions outside the United States. Official quest rules also say projects that enable trading for US users are not eligible. This repository has no order path. Nothing here is an offer to buy or sell a security, and nothing here is investment advice. No personal funds are required: the agent is read-only.
+## Project structure
 
-Submit by posting a public demo video on X that tags [@buildonbase](https://x.com/buildonbase), then complete [the official form](https://docs.google.com/forms/d/1zotYvkeAtDjR2MKk3qNxyNIAfJ_IPQtzTtjNhOAF8js/viewform), by Sunday, 13 December 2026, 5:29 AM IST. Official rules: [base.org/stocksmaxxing/rules](https://www.base.org/stocksmaxxing/rules).
+```text
+src/brief.js            filter and weighting
+src/cli.js              brief and --refresh
+docs/index.html         web page (app.js, brief.js, style.css)
+docs/data/tokens.json   API snapshot
+docs/data/api-evidence.json  record of the live call
+docs/*.md               method, results, roadmap
+tests/brief.test.js     Node test runner suite
+```
 
-This project was built with AI-assisted coding. Every figure in this README comes from a script in the repository and can be re-run.
+## Documentation
+
+[Method](docs/METHOD.md) · [Results](docs/RESULTS.md) · [Roadmap](docs/ROADMAP.md) ·
+[Changelog](CHANGELOG.md) · [Design notes](DESIGN.md)
+
+## Roadmap
+
+- Refresh the snapshot before each new demo so NAV ages stay accurate.
+- Show the prospectus links the API already publishes, as reference documents.
+- No trade, swap or order path will be added.
+
+## Limits
+
+- `nav_price` is a published reference value, not a live bid or an execution price.
+- Only 13 of 173 tokens had a NAV at the time of the snapshot, so the book is concentrated.
+- Coinbase tokenized stocks are available only in eligible jurisdictions outside the United
+  States. Nothing here is an offer to buy or sell a security or investment advice.
+
+## Credits
+
+Data from the public Coinbase Tokenized Stocks API. Fonts: Gabarito, Atkinson Hyperlegible and
+IBM Plex Mono (SIL Open Font License). This project was built with AI-assisted coding. Every
+figure in this README comes from a script or a recorded API call in this repository and can be
+re-run.
 
 ## Licence
 
