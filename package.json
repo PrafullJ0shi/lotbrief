@@ -1,0 +1,13 @@
+{
+  "name": "lotbrief",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A paper brief of tokenized stocks on Base. Research only, no trading.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/brief.test.js",
+    "brief": "node src/cli.js",
+    "refresh": "node src/cli.js --refresh"
+  }
+}

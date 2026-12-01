@@ -1,0 +1,38 @@
+{
+  "accent": "#5C3A14",
+  "display": "Gabarito",
+  "text": "Atkinson Hyperlegible",
+  "mono": "IBM Plex Mono",
+  "foot": "lotbrief  \u00b7  paper book  \u00b7  no trading",
+  "slides": [
+    {
+      "title": "lotbrief",
+      "body": "A research-to-paper-portfolio brief for Coinbase-issued tokenized stocks on Base. It reads the public Tokenized Stocks API and writes a 100-unit paper book. It does not trade, buy, sell, or connect a wallet.",
+      "seconds": 7
+    },
+    {
+      "title": "Who it is for",
+      "body": "This product is not offered to US persons. Coinbase tokenized stocks are available only in eligible jurisdictions outside the United States. Official quest rules also exclude projects that enable trading for US users, so this agent has no order path.",
+      "seconds": 8
+    },
+    {
+      "title": "Tests",
+      "body": "The suite covers the eligibility gate, weights that sum to 100, and exclusion of a missing or stale NAV. A live list call on 1 December 2026 returned 173 positive-supply tokens and 13 published NAVs.",
+      "cmd": "node --test tests/brief.test.js",
+      "output": "lotbrief   3 passed   0 failed\nlive list   HTTP 200   173 tokens   13 with nav_price",
+      "seconds": 7
+    },
+    {
+      "title": "The paper book",
+      "body": "After a residency statement, the page shows the book. Weights are total_supply times the published nav_price. nav_price is a reference value, not a live bid.",
+      "image": "/workspace/hackathons/lotbrief/docs/assets/demo.png",
+      "seconds": 8,
+      "max_h": 620
+    },
+    {
+      "title": "How to submit",
+      "body": "Post a public demo video on X that tags @buildonbase, then complete the official form, by Sunday, 13 December 2026, 5:29 AM IST. Nothing here is investment advice or an offer to buy or sell.",
+      "seconds": 7
+    }
+  ]
+}
